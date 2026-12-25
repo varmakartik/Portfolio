@@ -8,21 +8,21 @@ Edit `src/data/projects.js` for project descriptions, repository links, demos, a
 
 The home page includes the lab at `/#ai-lab`. Its dedicated gallery is `/ai-lab` (the existing Vercel SPA rewrite supports direct visits).
 
-Edit `src/data/creativeLab.js`. Collections without `media.src` display the designed placeholder and **In progress**. No AI images or films have been published yet.
+Edit `src/data/creativeLab.js`. Collections without `media.src` display the designed placeholder and **In progress**. Twelve images are published; no films have been published yet. Prompts for new work are in `AI_LAB_IMAGE_PROMPTS.md` and `AI_LAB_VIDEO_PROMPTS.md`.
 
-To publish an image, put the file in `public/ai-lab/` and add:
-
-```js
-media: { type: 'image', src: '/ai-lab/my-image.webp', alt: 'A description of the actual image' }
-```
-
-To publish a video, add:
+To publish an image, put the JPEG in `public/ai-lab/` and add it to `creativeImages`. Its prompt is read from the entry with the same filename in `AI_LAB_IMAGE_PROMPTS.md`.
 
 ```js
-media: { type: 'video', src: '/ai-lab/my-film.mp4', poster: '/ai-lab/my-film-poster.webp' }
+{ src: '/ai-lab/my-image.jpg', alt: 'A description of the actual image', orientation: 'portrait' }
 ```
 
-Update the title and description for the real piece. Supplying media replaces the placeholder and changes that card's status to **Published**. Update the lab-wide introduction/status when the first collection launches. Videos have native controls and do not autoplay.
+To publish a video, add it to `creativeVideos`:
+
+```js
+{ src: '/ai-lab/my-film.mp4', poster: '/ai-lab/my-film.jpg', title: 'My film', description: 'What it shows.', orientation: 'portrait' }
+```
+
+The first video replaces the placeholder, appears in the Videos tab, and changes that card's status to **Published**. Leave out `orientation` for landscape files. Update the lab-wide introduction/status when the first collection launches. Videos have native controls and do not autoplay.
 
 ## GitHub activity
 
@@ -38,9 +38,11 @@ Run `npm test`, `npm run lint`, and `npm run build` before publishing.
 
 # Portfolio chat and KAI
 
-The existing chat panel in `src/components/ui/PortfolioChat.jsx` keeps its current layout and styling. Set `VITE_KAI_API_URL` to the public base URL of the KAI FastAPI service to enable AI replies. The frontend checks `/health`, posts to `/chat`, and uses the existing local `getPortfolioReply` response when KAI is missing, unhealthy, or fails during a request. It retries KAI on the next message.
+The existing chat panel in `src/components/ui/PortfolioChat.jsx` keeps its current layout and styling. Set `VITE_KAI_API_URL` to the public base URL of the KAI FastAPI service to enable AI replies. The frontend calls `/health` when the page loads, posts questions to `/chat`, and uses the existing local `getPortfolioReply` response when KAI is missing, unhealthy, or fails during a request. A stand-in reply has an **Ask KAI again** button, and KAI is also retried on the next message.
 
-The panel subtitle reports `KAI online`, `Checking KAI…`, or `KAI unavailable · Portfolio guide active`. Each answer is labelled `KAI` or `Portfolio guide (KAI unavailable)` so visitors can tell which mode answered it.
+Render's free plan stops the bot after about 15 minutes without traffic, and starting it again takes 30 to 60 seconds. The page-load call starts it early, and a question sent meanwhile waits for it (up to 100 seconds) instead of getting a stand-in reply.
+
+The panel subtitle reports `KAI online`, `Connecting to KAI…`, `KAI is waking up · up to a minute`, or `KAI unavailable · Portfolio guide active`. Each answer is labelled `KAI` or `Portfolio guide (KAI unavailable)` so visitors can tell which mode answered it.
 
 New messages enter with a subtle fade and lift, disabled under reduced-motion preferences. On every question, the chat reads the current section from the page's existing navigation anchors and sends its section ID plus a short text excerpt to KAI. This lets KAI resolve "this section" and similar questions without changing the chat layout. The local fallback guide uses the same section ID for those questions.
 

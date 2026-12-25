@@ -262,6 +262,14 @@
   .lab-detail-info { padding: 22px; }
   .lab-detail-pagination { margin-top: 24px; }
 }
+.lab-video-gallery { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 32px 22px; }
+.lab-video-gallery figure { flex: 1 1 min(100%, 480px); min-width: 0; margin: 0; }
+.lab-video-gallery .lab-video-portrait { flex: 0 1 300px; }
+.lab-video-gallery video { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: contain; border-radius: 9px; background: #161c13; }
+.lab-video-gallery .lab-video-portrait video { aspect-ratio: 9 / 16; }
+.lab-video-gallery video:focus-visible { outline: 2px solid #d0d5af; outline-offset: 3px; }
+.lab-video-gallery h3 { margin-top: 16px; font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 400; letter-spacing: -.5px; }
+.lab-video-gallery p { max-width: 60ch; margin-top: 6px; color: #aeb79e; font-size: 14px; line-height: 1.7; }
 .lab-coming-soon { width: min(100%, 760px); min-height: 340px; margin: 20px auto 0; padding: clamp(32px, 5vw, 64px); display: flex; flex-direction: column; align-items: flex-start; justify-content: center; border: 1px solid #d0d5af30; border-radius: 9px; background: radial-gradient(circle at 84% 20%, #c7d4ae1a, transparent 44%), #292c26; }
 .lab-coming-soon > svg { color: #d0d5af; margin-bottom: 25px; }
 .lab-coming-soon > span { color: #aebd98; font-size: 9px; letter-spacing: 2px; }
@@ -619,6 +627,8 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 .chat-message.user { max-width: 90%; }
 .chat-message.user p { padding: 9px 12px; border-radius: 10px 10px 2px 10px; color: #293a26; background: #e9eee1; }
 .chat-message a { font-size: 12px; margin-left: 0; }
+.chat-retry { display: block; min-height: 36px; margin-top: 10px; padding: 8px 12px; border: 1px solid #cdd4c3; border-radius: 6px; font-size: 12px; color: #3f4937; }
+.chat-retry:hover { background: #eef1e8; }
 .chat-typing-dots { display: inline-flex; align-items: center; gap: 5px; height: 26px; padding: 0 5px; }
 .chat-typing-dots span { width: 6px; height: 6px; border-radius: 50%; background: #8b9a80; animation: chat-typing-wave 1.1s ease-in-out infinite; }
 .chat-typing-dots span:nth-child(2) { animation-delay: .15s; }

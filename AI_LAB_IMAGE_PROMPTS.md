@@ -1,6 +1,8 @@
 # AI Lab image prompts
 
-These are the prompts used to generate the twelve images in `public/ai-lab/`. They are kept here for reuse and are not displayed in the gallery. The images were generated with the built-in image generation tool, then exported as optimized JPEG files for the website.
+Prompts 1–12 were used to generate the twelve images in `public/ai-lab/`. The website reads this file and shows each published image's prompt on its details page. Prompts 13–22 are new and their images have not been generated yet.
+
+The first twelve images were generated with the built-in image generation tool, then exported as optimized JPEG files for the website.
 
 ## 1. Stone arch — `stone-arch.jpg`
 
@@ -49,3 +51,61 @@ These are the prompts used to generate the twelve images in `public/ai-lab/`. Th
 ## 12. Raincloud hourglass — `raincloud-hourglass.jpg` (portrait)
 
 > Use case: stylized-concept. Asset type: standalone AI fine-art image for a curated portfolio gallery. Create a vertical portrait close-up of a tall, clear hourglass standing on a rough black basalt plinth in a shadowy botanical conservatory. Inside the upper bulb floats a tiny luminous raincloud; fine threads of glowing water fall into a miniature silver lake in the lower bulb. Dark olive plants and faint mist behind, delicate glass reflections, realistic tactile textures, warm ivory and cool blue highlights, cinematic still-life photography. Full hourglass visible, 2:3 portrait framing. No people, no text, no logos, no frames, no watermark.
+
+---
+
+# New images to generate
+
+Save each result as a JPEG with the filename shown, in `public/ai-lab/`. To publish one in the gallery, add it to `creativeImages` in `src/data/creativeLab.js`; its prompt then appears on its details page automatically. Add any text in Figma or Canva, not in the image tool.
+
+## 13. Portfolio cover — `portfolio-cover.jpg` (promotional, 16:9)
+
+For the LinkedIn banner or a post header. Place your name in the empty left side.
+
+> Editorial still-life photograph for a software developer's portfolio cover. On the right third of the frame, a neat stack of four different material blocks: clear glass, pale oak, brushed steel and dark slate, representing the layers of a finished product. A single cobalt blue thread runs vertically through all four blocks. Off-white paper background with soft window light and a long natural shadow. The left two thirds are clean empty space. Wide 16:9 landscape, precise, tactile, restrained. No people, no text, no logos, no borders, no watermark.
+
+## 14. Paper receipt bird — `receipt-bird.jpg` (promotional, 4:5 portrait)
+
+For E-Receipt posts.
+
+> Studio photograph of a plain white shop receipt folded into an elegant paper bird in mid-flight above a dark wooden shop counter, its long paper tail still curling out of a small matte black receipt printer. The paper is completely blank. Deep green background, warm side light, crisp folds and visible paper fibres, shallow depth of field. Vertical 4:5 composition with generous empty space above the bird. No people, no text, no numbers, no logos, no borders, no watermark.
+
+## 15. Control tower — `control-tower.jpg` (promotional, 16:9)
+
+For E-Receipt Central posts.
+
+> A finely made architectural paper model photographed in a studio: a slim cobalt blue control tower stands at the centre of a loose ring of small white shops, each connected to it by a fine glowing thread set into the table surface. A few shop windows glow warmly. Off-white table, soft directional light, precise cut-paper edges, slight tilt-shift focus. Wide 16:9 landscape seen from a low three-quarter angle, with empty space above. No people, no text, no signs, no logos, no borders, no watermark.
+
+## 16. One-time key — `one-time-key.jpg` (promotional, 1:1)
+
+For Zero Authentication System posts.
+
+> Macro product photograph of a slim brass key standing upright on dark slate, its upper half solid and finely machined, its lower half breaking away into drifting brass dust. A thin rim of cobalt blue light catches one edge. Charcoal background, dramatic side light, extreme material detail, calm and serious mood. Square composition with the key centred and clear space around it. No people, no text, no logos, no padlock icons, no circuit patterns, no borders, no watermark.
+
+## 17. Stepping stones — `stepping-stones.jpg` (promotional, 4:5 portrait)
+
+For Careerly posts.
+
+> A calm misty lake at sunrise with a line of broad, flat stepping stones curving from the bottom foreground toward a sunlit far shore. The nearest stones are dry and solid; the furthest are just rising out of the water with ripples around them. Pale blue mist, warm gold light on the horizon, realistic wet stone and water. Vertical 4:5 fine-art landscape photograph with open sky in the top third. No people, no text, no logos, no borders, no watermark.
+
+## 18. Four equal stacks — `equal-stacks.jpg` (promotional, 1:1)
+
+For FinTrack posts.
+
+> Overhead still-life photograph of a dark wooden café table with four equal, neat stacks of plain unmarked coins, one beside each of four off-white coffee cups. In the centre stands a small clear glass jar holding a few coins, catching a bright spot of afternoon sun. One folded cobalt blue napkin is the only strong colour. Clean geometry, natural shadows, realistic metal and ceramic. Square composition. No people, no hands, no text, no numbers, no logos, no borders, no watermark.
+
+## 19. Monsoon window — `monsoon-window.jpg` (gallery, 3:2 landscape)
+
+> Surreal fine-art interior photograph: a quiet room with an old wooden window, where monsoon rain falls gently inside the room instead of outside, landing on a floor of shallow, mirror-still water. Beyond the glass is a dry golden evening. A single brass bowl on the floor catches the rain. Weathered teal plaster walls, warm outside light meeting cool inside light, realistic droplets and reflections. Wide 3:2 landscape, one coherent scene. No people, no text, no logos, no frames, no watermark.
+
+## 20. Marigold tide — `marigold-tide.jpg` (gallery, 3:2 landscape)
+
+> Surreal coastal photograph at first light: a slow wave made entirely of thousands of orange and yellow marigold petals curls onto a smooth dark basalt shore, with real sea foam at its edge. Calm grey-blue ocean and pale sky behind. The petals keep their individual texture in the foreground and blend into the shape of the water further back. Soft directional dawn light, subtle film grain. Wide 3:2 landscape. No people, no text, no logos, no frames, no watermark.
+
+## 21. Banyan library — `banyan-library.jpg` (gallery, 2:3 portrait)
+
+> Vertical fine-art photograph of an enormous old banyan tree whose hanging roots form tall natural shelves filled with worn cloth-bound books with completely blank spines. Shafts of green-gold light fall through the canopy onto a mossy stone floor. Realistic bark, dust in the light, deep forest green, umber and faded cloth colours. Surreal yet believable scale, full trunk visible, 2:3 portrait. No people, no text, no logos, no frames, no watermark.
+
+## 22. Salt stepwell — `salt-stepwell.jpg` (gallery, 2:3 portrait)
+
+> Vertical architectural photograph looking down into an impossible Indian stepwell carved from translucent white salt, its geometric staircases descending in perfect symmetry to a small square of glowing turquoise water. Low sun passes through the edges of the salt steps and turns them pale pink. Crisp mineral texture, deep shadows, exact geometry, quiet atmosphere. 2:3 portrait. No people, no text, no logos, no frames, no watermark.

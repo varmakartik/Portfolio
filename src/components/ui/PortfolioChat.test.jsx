@@ -40,7 +40,7 @@ describe('Portfolio chat', () => {
     expect(screen.queryByRole('button', { name: /Developer terminal/ })).not.toBeInTheDocument()
     await user.type(screen.getByRole('textbox', { name: 'Ask about Kartik' }), 'Show me the AI art lab{Enter}')
     expect(screen.getByRole('link', { name: 'Visit the creative lab' })).toHaveAttribute('href', '/ai-lab')
-    expect(screen.getByText(/AI Creative Lab is in progress/)).toBeInTheDocument()
+    expect(screen.getByText(/AI Creative Lab holds/)).toBeInTheDocument()
   })
   it('disables empty submissions and closes when navigating to a section', async () => {
     const user = userEvent.setup()
@@ -67,7 +67,6 @@ describe('Portfolio chat', () => {
     const delayedReply = new Promise(resolve => { finishReply = resolve })
     const fetcher = vi.fn()
       .mockResolvedValueOnce({ ok: true, json: async () => ({ status: 'ok', api_key_set: true }) })
-      .mockResolvedValueOnce({ ok: true, json: async () => ({ status: 'ok', api_key_set: true }) })
       .mockReturnValueOnce(delayedReply)
     vi.stubGlobal('fetch', fetcher)
     const user = userEvent.setup()
@@ -82,8 +81,8 @@ describe('Portfolio chat', () => {
     expect(screen.getByText('KAI')).toBeInTheDocument()
     expect(screen.getByRole('link', { name: /Connect/ })).toHaveAttribute('href', 'https://crosser.vercel.app/')
     expect(screen.getByRole('dialog', { name: /Kartik/ })).toBeInTheDocument()
-    expect(JSON.parse(fetcher.mock.calls[2][1].body)).toMatchObject({ message: 'Tell me about Connect', history: [] })
-    expect(JSON.parse(fetcher.mock.calls[2][1].body).page_context.section_id).toBe('hero')
+    expect(JSON.parse(fetcher.mock.calls[1][1].body)).toMatchObject({ message: 'Tell me about Connect', history: [] })
+    expect(JSON.parse(fetcher.mock.calls[1][1].body).page_context.section_id).toBe('hero')
   })
 
   it('uses the same-origin KAI route in production even with a legacy API URL configured', async () => {
@@ -109,5 +108,26 @@ describe('Portfolio chat', () => {
     await waitFor(() => expect(screen.getByText(/His toolkit includes React/)).toBeInTheDocument())
     expect(screen.getByText('Portfolio guide (KAI unavailable)')).toBeInTheDocument()
     expect(screen.getByRole('link', { name: /Explore the toolkit/ })).toHaveAttribute('href', '#skills')
+  })
+
+  it('wakes KAI on page load and lets the visitor retry after a failed answer', async () => {
+    vi.stubEnv('VITE_KAI_API_URL', 'http://127.0.0.1:8000')
+    let healthy = false
+    const fetcher = vi.fn(async url => {
+      if (!healthy) throw new Error('offline')
+      return { ok: true, json: async () => url.endsWith('/health') ? { status: 'ok', api_key_set: true } : { reply: 'A real answer' } }
+    })
+    vi.stubGlobal('fetch', fetcher)
+    const user = userEvent.setup()
+    render(<PortfolioChat />)
+    expect(fetcher).toHaveBeenCalledWith('http://127.0.0.1:8000/health', expect.any(Object))
+    await user.click(screen.getByRole('button', { name: 'Open portfolio chat' }))
+    await user.type(screen.getByRole('textbox', { name: 'Ask about Kartik' }), 'Which skills matter most?{Enter}')
+    const retry = await screen.findByRole('button', { name: 'Ask KAI again' })
+    healthy = true
+    await user.click(retry)
+    expect(await screen.findByText('A real answer')).toBeInTheDocument()
+    expect(screen.getAllByText('Which skills matter most?')).toHaveLength(1)
+    expect(screen.queryByText(/His toolkit includes/)).not.toBeInTheDocument()
   })
 })

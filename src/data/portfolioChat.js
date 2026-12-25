@@ -25,7 +25,7 @@ export function getPortfolioReply(input, pageContext) {
     const sectionQuestion = sectionQuestions[pageContext?.section_id]
     if (sectionQuestion) return getPortfolioReply(sectionQuestion)
   }
-  if (/\b(art|creative|lab|images|videos|films)\b/.test(question)) return { text: 'The AI Creative Lab is in progress. It will bring together AI imagery, short films, and creative experiments. The gallery is ready for its first collection.', link: '/ai-lab', label: 'Visit the creative lab' }
+  if (/\b(art|creative|lab|images|videos|films)\b/.test(question)) return { text: 'The AI Creative Lab holds Kartik’s AI-generated images, each with the prompt behind it. Short films and experiments are in progress.', link: '/ai-lab', label: 'Visit the creative lab' }
   if (/\b(github|contributions|commits)\b/.test(question)) return { text: 'Explore Kartik’s GitHub contribution calendar and public repositories in the activity section.', link: '#github', label: 'See GitHub activity' }
   const project = projects.find(item => question.includes(item.title.toLowerCase()))
   if (project) return { text: `${project.title} — ${project.description}\nBuilt with ${project.tags.join(', ')}.`, link: '#projects', label: 'Explore projects' }

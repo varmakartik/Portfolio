@@ -1,6 +1,13 @@
-﻿export const creativeCollections = [
+﻿// Finished films, newest first. Put the files in public/ai-lab/ and add an entry such as:
+// { src: '/ai-lab/portfolio-opener.mp4', poster: '/ai-lab/portfolio-opener.jpg', title: 'Portfolio opener', description: 'What the film shows.', orientation: 'portrait' }
+// Leave out orientation for landscape films. The first film also becomes the cover of the Videos collection.
+export const creativeVideos = []
+
+const [coverVideo] = creativeVideos
+
+export const creativeCollections = [
   { id: 'images', category: 'Images', title: 'Imagined worlds.', description: 'Visual explorations in atmosphere, light, and the unexpected.', medium: 'GENERATIVE IMAGERY', theme: 'landscape', number: '01', media: { type: 'image', src: '/ai-lab/stone-arch.jpg', alt: 'A pale stone arch reflected in a desert lake at sunrise' } },
-  { id: 'films', category: 'Videos', title: 'Ideas in motion.', description: 'Short films, moving stories, and experiments with AI video.', medium: 'FILM & MOTION', theme: 'film', number: '02' },
+  { id: 'films', category: 'Videos', title: 'Ideas in motion.', description: 'Short films, moving stories, and experiments with AI video.', medium: 'FILM & MOTION', theme: 'film', number: '02', ...(coverVideo && { media: { type: 'video', src: coverVideo.src, poster: coverVideo.poster } }) },
   { id: 'experiments', category: 'Experiments', title: 'Beyond the frame.', description: 'Creative tools, mixed media, and things that don’t fit a category.', medium: 'CREATIVE EXPLORATIONS', theme: 'sculpture', number: '03' },
 ]
 

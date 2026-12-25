@@ -1,5 +1,13 @@
-const HEALTH_TIMEOUT_MS = 5000
-const CHAT_TIMEOUT_MS = 45000
+// The bot sleeps when nobody uses it, and the first request after that takes 30-60 seconds.
+const HEALTH_TIMEOUT_MS = 60000
+const WAKE_LIMIT_MS = 100000
+const WAKE_RETRY_MS = 3000
+const CHAT_TIMEOUT_MS = 75000
+
+const wait = ms => new Promise(resolve => setTimeout(resolve, ms))
+const baseUrl = apiUrl => apiUrl.trim().replace(/\/+$/, '')
+// The bot always answers in JSON. An HTML error page comes from the host while the bot is starting.
+const isStarting = response => !response.ok && !response.headers?.get('content-type')?.includes('json')
 
 async function fetchWithTimeout(fetcher, url, options = {}, timeout = CHAT_TIMEOUT_MS) {
   const controller = new AbortController()
@@ -52,28 +60,37 @@ export function formatKaiReply(reply, visual) {
   return { text: text + steps, ...(link ? { link, label } : {}) }
 }
 
-export async function checkKaiAvailability(apiUrl, fetcher = fetch) {
+// Resolves true once the bot can answer, waiting through a cold start if needed.
+export async function wakeKai(apiUrl, fetcher = fetch) {
   if (!apiUrl?.trim()) return false
-  const base = apiUrl.trim().replace(/\/+$/, '')
-  try {
-    const health = await fetchWithTimeout(fetcher, `${base}/health`, {}, HEALTH_TIMEOUT_MS)
-    if (!health.ok) return false
-    const status = await health.json()
-    return status.status === 'ok' && status.api_key_set === true
-  } catch {
-    return false
+  const deadline = Date.now() + WAKE_LIMIT_MS
+  while (Date.now() < deadline) {
+    try {
+      const health = await fetchWithTimeout(fetcher, `${baseUrl(apiUrl)}/health`, {}, HEALTH_TIMEOUT_MS)
+      if (health.ok) {
+        const status = await health.json()
+        return status.status === 'ok' && status.api_key_set === true
+      }
+      if (!isStarting(health)) return false
+    } catch (error) {
+      // A timeout can mean a slow start; any other failure means the bot cannot be reached.
+      if (error?.name !== 'AbortError') return false
+    }
+    await wait(WAKE_RETRY_MS)
   }
+  return false
 }
 
 export async function requestKaiReply(message, history, apiUrl, fetcher = fetch, pageContext = null) {
   if (!apiUrl?.trim()) return null
-  const base = apiUrl.trim().replace(/\/+$/, '')
-  if (!await checkKaiAvailability(apiUrl, fetcher)) throw new Error('KAI is unavailable')
-  const response = await fetchWithTimeout(fetcher, `${base}/chat`, {
+  const ask = () => fetchWithTimeout(fetcher, `${baseUrl(apiUrl)}/chat`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ message, history: history.slice(-12), page_context: pageContext }),
   })
+  let response = await ask()
+  // The bot may have gone to sleep since the page was opened.
+  if (isStarting(response) && await wakeKai(apiUrl, fetcher)) response = await ask()
   if (!response.ok) throw new Error('KAI request failed')
   const data = await response.json()
   if (typeof data.reply !== 'string' || !data.reply.trim()) throw new Error('KAI returned no reply')
