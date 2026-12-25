@@ -51,7 +51,7 @@ export default function Experience() {
   return (
     <section id="experience" ref={ref} className="journey-section">
       <div className="container-custom">
-        <div data-section-heading className="journey-topline"><span className="eyebrow">01 / THE PATH SO FAR</span><span>MOST RECENT FIRST · ALWAYS MOVING FORWARD</span></div>
+        <div data-section-heading className="journey-topline"><span className="eyebrow">THE PATH SO FAR</span><span>MOST RECENT FIRST · ALWAYS MOVING FORWARD</span></div>
         <div className="journey-layout">
           <div className="journey-intro">
             <span className="journey-asterisk" aria-hidden="true">✳</span>

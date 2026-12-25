@@ -2,7 +2,7 @@ import { ArrowUp, ArrowUpRight } from 'lucide-react'
 import { personalInfo } from '../../data/personalInfo'
 import { scrollToSection } from '../../utils/sectionNavigation'
 
-const links = [['Home', '#hero'], ['Experience', '#experience'], ['Skills', '#skills'], ['Projects', '#projects'], ['GitHub', '#github'], ['AI Lab', '/ai-lab'], ['Education', '#education'], ['Contact', '#contact']]
+const links = [['Home', '#hero'], ['Experience', '#experience'], ['Skills', '#skills'], ['Products', '#products'], ['Projects', '#projects'], ['Design', '/design'], ['GitHub', '#github'], ['AI Lab', '/ai-lab'], ['How I think', '#notes'], ['Education', '#education'], ['Freelance', '#freelance'], ['Contact', '#contact']]
 
 export default function Footer() {
   const scrollToTop = () => {

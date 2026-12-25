@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import emailjs from '@emailjs/browser'
 import { ArrowUpRight, Check, Copy, MapPin } from 'lucide-react'
 import { personalInfo } from '../data/personalInfo'
@@ -16,6 +16,12 @@ export default function Contact() {
   const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY
   const configured = Boolean(service && template && publicKey)
   const change = event => setFormData(previous => ({ ...previous, [event.target.name]: event.target.value }))
+  useEffect(() => {
+    // Keep whatever the visitor has already typed.
+    const prefill = event => setFormData(previous => previous.subject.trim() ? previous : { ...previous, subject: event.detail })
+    window.addEventListener('prefill-contact-subject', prefill)
+    return () => window.removeEventListener('prefill-contact-subject', prefill)
+  }, [])
   const copyEmail = async () => {
     try { await navigator.clipboard.writeText(personalInfo.email); setCopied(true); setStatus('Email address copied.') }
     catch { setStatus('Copy is unavailable. You can select the email address or open the email link.') }
@@ -42,7 +48,7 @@ export default function Contact() {
     <section id="contact" className="contact-studio section-padding">
       <div className="container-custom contact-grid">
         <div className="contact-copy">
-          <div data-section-heading><span className="eyebrow">07 / NEXT, LET’S BUILD SOMETHING</span><h2>Good things start<br />with a <em>hello.</em><span aria-hidden="true">✳</span></h2></div>
+          <div data-section-heading><span className="eyebrow">NEXT, LET’S BUILD SOMETHING</span><h2>Good things start<br />with a <em>hello.</em><span aria-hidden="true">✳</span></h2></div>
           <p>Have an idea worth building, an interesting opportunity, or a question about my work? I’d love to hear from you.</p>
           <div className="contact-email-row"><a href={`mailto:${personalInfo.email}`}>{personalInfo.email}<ArrowUpRight size={20} /></a><button onClick={copyEmail} aria-label="Copy email address">{copied ? <Check size={17} /> : <Copy size={17} />}</button></div>
           <div className="contact-location"><MapPin size={16} /><span>{personalInfo.location}</span><span>OPEN TO A CONVERSATION</span></div>

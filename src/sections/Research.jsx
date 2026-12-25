@@ -7,7 +7,7 @@ export default function Research() {
     <section id="education" className="foundation-section section-padding">
       <div className="container-custom">
         <div className="studio-section-heading" data-section-heading>
-          <div><span className="eyebrow">06 / THE FOUNDATION</span><h2>Always learning.<br /><span>Always building.</span></h2></div>
+          <div><span className="eyebrow">THE FOUNDATION</span><h2>Always learning.<br /><span>Always building.</span></h2></div>
           <p>A foundation in computer science, strengthened by hands-on practice and a curious mind.</p>
         </div>
         <div className="foundation-grid">

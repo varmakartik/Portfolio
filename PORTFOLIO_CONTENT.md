@@ -4,6 +4,24 @@
 
 Edit `src/data/projects.js` for project descriptions, repository links, demos, and engineering notes. `src/data/projectPresentation.js` supplies each project's category and visual theme. The current project artwork is an interface concept, not a screenshot or a statement about production usage.
 
+## Products and freelance
+
+`src/data/products.js` holds the commercial products (E-Receipt, E-Receipt Central, KAI). Do not add client names, volumes, or private technical details there. The receipt picture uses invented sample data.
+
+`src/data/freelance.js` holds the freelance services and the four working steps. **Start a project** opens the contact form with the subject filled in.
+
+## UI/UX designs
+
+`src/data/designs.js` holds the text for the ten concepts, and `src/designs/screens.jsx` and `screens.css` hold the working screens shown on `/design`. After changing a screen, run `npm run capture:designs` to refresh the home page previews in `public/design/` and the link preview `public/og.jpg`.
+
+## How I think
+
+`src/data/notes.js` holds the large statement and the problem stories. Add a new story whenever a bug teaches you something.
+
+## Scroll motion
+
+`src/hooks/useScrollMotion.js` holds all GSAP scroll effects for the home page. It loads after the page and is skipped for visitors who prefer reduced motion. Keep the pinned design reel first in that file, because effects below it are measured after it.
+
 ## AI Creative Lab
 
 The home page includes the lab at `/#ai-lab`. Its dedicated gallery is `/ai-lab` (the existing Vercel SPA rewrite supports direct visits).
@@ -30,7 +48,7 @@ The username comes from `personalInfo.socials.github`. The calendar fetches publ
 
 ## Navigation and accessibility
 
-Section destinations are defined in `src/utils/sectionNavigation.js`. Heading wrappers use `data-section-heading`, so navigation uses a single measured header offset. Keep navigation order consistent with section order in `src/App.jsx`.
+Section destinations are defined in `src/utils/sectionNavigation.js`. `src/components/layout/Navbar.jsx` lists which sections stay visible (`primaryIds`); the rest go in the **More** menu. Ctrl K opens search. Heading wrappers use `data-section-heading`, so navigation uses a single measured header offset. Keep navigation order consistent with section order in `src/App.jsx`.
 
 Project dialogs open directly, trap keyboard focus, close with Escape, and restore focus. Animations respect reduced-motion preferences. The contribution calendar supports arrow keys, Home, and End.
 

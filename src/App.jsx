@@ -1,7 +1,8 @@
-import { useState, useEffect } from 'react'
+import { lazy, Suspense, useState, useEffect } from 'react'
 import { motion, AnimatePresence, MotionConfig, useReducedMotion, useScroll } from 'framer-motion'
 import { useInView } from 'react-intersection-observer'
 import { useLenis } from './hooks/useLenis'
+import { useScrollMotion } from './hooks/useScrollMotion'
 import { personalInfo } from './data/personalInfo'
 
 // Components
@@ -13,13 +14,19 @@ import PortfolioChat from './components/ui/PortfolioChat'
 import Hero from './sections/Hero'
 import TechStack from './sections/TechStack'
 import Experience from './sections/Experience'
+import Products from './sections/Products'
 import Projects from './sections/Projects'
 import Research from './sections/Research'
+import Freelance from './sections/Freelance'
 import Contact from './sections/Contact'
 import CreativeLab from './sections/CreativeLab'
 import ImageDetail from './sections/ImageDetail'
 import { getCreativeImage } from './data/creativeImageMetadata'
 import GithubActivity from './sections/GithubActivity'
+import DesignWork from './sections/DesignWork'
+import HowIThink from './sections/HowIThink'
+
+const DesignGallery = lazy(() => import('./designs/DesignGallery'))
 
 // Custom high-performance Animated Counter (supports decimals & integers)
 function AnimatedCounter({ value, duration = 2 }) {
@@ -86,6 +93,7 @@ function StatsCounter() {
 
 function PortfolioHome() {
   const { scrollYProgress } = useScroll()
+  useScrollMotion()
   return (
     <>
       {/* Sticky scroll indicator progress bar */}
@@ -108,13 +116,21 @@ function PortfolioHome() {
         {/* Technical skills grid */}
         <TechStack />
 
+        {/* Commercial products */}
+        <Products />
+
         {/* Projects Bento Grid */}
         <Projects />
+        <DesignWork />
         <GithubActivity />
         <CreativeLab />
+        <HowIThink />
 
         {/* Academic publication research */}
         <Research />
+
+        {/* Freelance services */}
+        <Freelance />
 
         {/* Direct connection form */}
         <Contact />
@@ -131,6 +147,7 @@ export default function App() {
   const [view, setView] = useState(() => {
     return window.location.pathname
   })
+  const path = view.replace(/\/$/, '')
   const imageSlug = view.match(/^\/ai-lab\/images\/([^/]+)\/?$/)?.[1]
   const detailImage = imageSlug ? getCreativeImage(imageSlug) : null
 
@@ -138,10 +155,10 @@ export default function App() {
   useLenis()
 
   useEffect(() => {
-    document.title = detailImage ? `${detailImage.slug.split('-').map(word => word[0].toUpperCase() + word.slice(1)).join(' ')} — AI Lab | Kartik Varma` : view.replace(/\/$/, '') === '/ai-lab'
+    document.title = detailImage ? `${detailImage.slug.split('-').map(word => word[0].toUpperCase() + word.slice(1)).join(' ')} — AI Lab | Kartik Varma` : path === '/design' ? 'UI/UX Design — Kartik Varma' : path === '/ai-lab'
       ? 'AI Creative Lab — Kartik Varma'
       : view === '/' ? 'Kartik Varma — Full-Stack Developer' : 'Page not found — Kartik Varma'
-  }, [view, detailImage])
+  }, [view, path, detailImage])
 
   useEffect(() => {
     const syncPath = () => setView(window.location.pathname)
@@ -163,7 +180,9 @@ export default function App() {
         >
           {view === '/' ? (
             <PortfolioHome />
-          ) : view.replace(/\/$/, '') === '/ai-lab' ? (
+          ) : path === '/design' ? (
+            <Suspense fallback={<main className="design-page-loading" role="status">Loading the designs…</main>}><DesignGallery /></Suspense>
+          ) : path === '/ai-lab' ? (
             <main><CreativeLab standalone /></main>
           ) : detailImage ? (
             <ImageDetail image={detailImage} />

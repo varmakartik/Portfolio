@@ -4,10 +4,14 @@ const sectionTitles = {
   hero: 'Home',
   experience: 'Experience',
   skills: 'Skills',
+  products: 'Products',
   projects: 'Projects',
+  design: 'UI/UX design',
   github: 'GitHub activity',
   'ai-lab': 'AI Creative Lab',
+  notes: 'How I think',
   education: 'Education',
+  freelance: 'Freelance',
   contact: 'Contact',
 }
 

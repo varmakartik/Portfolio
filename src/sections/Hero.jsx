@@ -32,7 +32,7 @@ export default function Hero() {
             <motion.div className="hero-intro" {...reveal(0.25)}>
               <span className="intro-rule" />
               <div><h2>Turning ideas into<br /><em>things that work.</em></h2>
-                <p>Full-stack developer crafting thoughtful interfaces, reliable systems, and everything in between.</p>
+                <p>I’m a full-stack developer who needs to know how things work. I take products apart, find the reason, then build them properly.</p>
               </div>
             </motion.div>
             <motion.div className="hero-actions" {...reveal(0.34)}>

@@ -7,9 +7,32 @@ describe('Navbar', () => {
   it('renders all navigation links', () => {
     render(<Navbar />)
     // Each label appears at least once (desktop + potentially mobile)
-    ;['Home', 'Skills', 'My Journey', 'Projects', 'Education', 'Contact'].forEach((label) => {
+    ;['Kartik Varma home', 'Journey', 'Products', 'Projects', 'Design', 'Freelance', 'Contact'].forEach((label) => {
       expect(screen.getAllByRole('link', { name: label }).length).toBeGreaterThan(0)
     })
+  })
+
+  it('keeps the other sections in a More menu that closes with Escape', async () => {
+    const user = userEvent.setup()
+    render(<Navbar />)
+    expect(screen.queryByRole('link', { name: 'Skills' })).not.toBeInTheDocument()
+    const button = screen.getByRole('button', { name: 'More' })
+    await user.click(button)
+    for (const name of ['Skills', 'GitHub', 'AI Lab', 'How I think', 'Education']) expect(screen.getByRole('link', { name })).toBeInTheDocument()
+    await user.keyboard('{Escape}')
+    await waitFor(() => expect(screen.queryByRole('link', { name: 'Skills' })).not.toBeInTheDocument())
+    expect(button).toHaveFocus()
+  })
+
+  it('finds a project by technology from the keyboard', async () => {
+    const user = userEvent.setup()
+    render(<Navbar />)
+    await user.keyboard('{Control>}k{/Control}')
+    await user.type(screen.getByRole('combobox', { name: 'Search the portfolio' }), 'supabase')
+    expect(screen.getAllByRole('option')).toHaveLength(1)
+    expect(screen.getByRole('option', { name: /Connect/ })).toHaveAttribute('aria-selected', 'true')
+    await user.keyboard('{Escape}')
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
   })
 
   it('renders a resume download link pointing to a PDF', () => {

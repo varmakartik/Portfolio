@@ -3,6 +3,9 @@ import { experiences } from './experience'
 import { projects } from './projects'
 import { educationList } from './education'
 import { allSkills } from './skills'
+import { products } from './products'
+import { freelanceServices } from './freelance'
+import { designs } from './designs'
 
 export const welcomeMessage = {
   role: 'assistant',
@@ -16,10 +19,14 @@ export function getPortfolioReply(input, pageContext) {
       hero: 'about Kartik',
       experience: 'experience',
       skills: 'skills',
+      products: 'products',
       projects: 'projects',
+      design: 'ui design',
       github: 'github',
       'ai-lab': 'creative lab',
+      notes: 'how he thinks',
       education: 'education',
+      freelance: 'freelance',
       contact: 'contact',
     }
     const sectionQuestion = sectionQuestions[pageContext?.section_id]
@@ -27,6 +34,12 @@ export function getPortfolioReply(input, pageContext) {
   }
   if (/\b(art|creative|lab|images|videos|films)\b/.test(question)) return { text: 'The AI Creative Lab holds Kartik’s AI-generated images, each with the prompt behind it. Short films and experiments are in progress.', link: '/ai-lab', label: 'Visit the creative lab' }
   if (/\b(github|contributions|commits)\b/.test(question)) return { text: 'Explore Kartik’s GitHub contribution calendar and public repositories in the activity section.', link: '#github', label: 'See GitHub activity' }
+  if (/\b(freelance|freelancer|freelancing|services?)\b/.test(question)) return { text: `Kartik takes on freelance work alongside his full-time role: ${freelanceServices.map(item => item.title).join(', ')}. Send him a few lines about what you need.`, link: '#freelance', label: 'See freelance services' }
+  if (/\be[- ]?receipts? central\b/.test(question)) return { text: `${products.central.title}: ${products.central.description}`, link: '#products', label: 'See the products' }
+  if (/\be[- ]?receipts?\b/.test(question)) return { text: `${products.receipt.title}: ${products.receipt.description}`, link: '#products', label: 'See the products' }
+  if (/\b(ui|ux|designs?|designer|figma)\b/.test(question)) return { text: `Kartik has designed and coded ten working interface concepts: ${designs.map(item => item.title).join(', ')}. You can try each one.`, link: '/design', label: 'Try the designs' }
+  if (/\b(thinks?|learn(s|ed|ing)?|curious|debug(s|ging)?)\b/.test(question)) return { text: 'Kartik likes to find out why something works before building it. The “How I think” section covers four real problems he worked through and what each one taught him.', link: '#notes', label: 'See how he thinks' }
+  if (/\bproducts?\b/.test(question)) return { text: `Products Kartik has developed: ${Object.values(products).map(item => item.title).join(', ')}. Ask about one by name to learn more.`, link: '#products', label: 'See the products' }
   const project = projects.find(item => question.includes(item.title.toLowerCase()))
   if (project) return { text: `${project.title} — ${project.description}\nBuilt with ${project.tags.join(', ')}.`, link: '#projects', label: 'Explore projects' }
   if (/\b(resume|cv)\b/.test(question)) return { text: 'You can download Kartik’s resume here, including his experience, education, and technical skills.', link: personalInfo.resumeUrl, label: 'Download resume', download: true }

@@ -1,8 +1,10 @@
 ﻿import { getLenis } from '../hooks/useLenis'
 
+// In page order: the scroll position decides which one is current.
 export const sectionLinks = [
-  ['Home', 'hero'], ['My Journey', 'experience'], ['Skills', 'skills'],
-  ['Projects', 'projects'], ['GitHub', 'github'], ['AI Lab', 'ai-lab'], ['Education', 'education'], ['Contact', 'contact'],
+  ['Home', 'hero'], ['Journey', 'experience'], ['Skills', 'skills'], ['Products', 'products'],
+  ['Projects', 'projects'], ['Design', 'design'], ['GitHub', 'github'], ['AI Lab', 'ai-lab'],
+  ['How I think', 'notes'], ['Education', 'education'], ['Freelance', 'freelance'], ['Contact', 'contact'],
 ]
 
 export function getNavigationInset() {
